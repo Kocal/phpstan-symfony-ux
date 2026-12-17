@@ -16,3 +16,9 @@ rules:
     - Kocal\PHPStanSymfonyUX\Rules\TwigComponent\PostMountMethodSignatureRule
     - Kocal\PHPStanSymfonyUX\Rules\TwigComponent\PreMountMethodSignatureRule
     - Kocal\PHPStanSymfonyUX\Rules\TwigComponent\PublicPropertiesMustBeCamelCaseRule
+
+services:
+    -
+        class: Kocal\PHPStanSymfonyUX\Extension\LiveComponent\LivePropInitializedExtension
+        tags:
+            - phpstan.properties.readWriteExtension

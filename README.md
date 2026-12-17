@@ -516,6 +516,48 @@ final class Notification
 
 <br>
 
+## LiveComponent Extensions
+
+### LivePropInitializedExtension
+
+With [`checkUninitializedProperties: true`](https://phpstan.org/config-reference#checkuninitializedproperties), PHPStan reports a typed `#[LiveProp]` without a default value as uninitialized. Symfony UX assigns these props before any component code runs: from the passed props on the initial render, and through the `LiveComponentHydrator` on every re-render.
+
+This extension treats public `#[LiveProp]` properties as initialized, so required props do not need to be nullable. Non-public props are still reported, because the hydrator cannot write them without a setter.
+
+```yaml
+services:
+    -
+        class: Kocal\PHPStanSymfonyUX\Extension\LiveComponent\LivePropInitializedExtension
+        tags:
+            - phpstan.properties.readWriteExtension
+```
+
+```php
+// src/Twig/Components/EditProduct.php
+namespace App\Twig\Components;
+
+use App\Entity\Product;
+use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
+use Symfony\UX\LiveComponent\Attribute\LiveProp;
+
+#[AsLiveComponent]
+final class EditProduct
+{
+    // Without the extension: "has an uninitialized property $product"
+    #[LiveProp]
+    public Product $product;
+
+    public function getName(): string
+    {
+        return $this->product->getName();
+    }
+}
+```
+
+:+1:
+
+<br>
+
 ## TwigComponent Rules
 
 > [!NOTE]
